@@ -4,140 +4,272 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GameHub - Búsqueda y Filtros</title>
-  <link rel="stylesheet" href="../css/global.css">
-  <link rel="stylesheet" href="../css/busqueda.css">
+
+  <!-- Materialize + fuentes del diseño global -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tema brutalista (sustituye a global.css y busqueda.css): solo tokens del diseño sobre Materialize -->
+  <style>
+    :root{
+      --primary:#ff2d78; --secondary:#00e5ff; --accent:#f5e400; --success:#ccff00;
+      --bg:#0a0a0a; --surface:#121212; --surface-alt:#1a1a1a; --text:#f5f5f0; --muted:#9a9a92;
+    }
+    html,body{background:var(--bg);color:var(--text);font-family:'Space Mono','Courier New',monospace;}
+    h1,h2,h3,h4,.brand-logo,.btn{font-family:'Archivo Black','Arial Black',Impact,sans-serif;text-transform:uppercase;}
+    a{color:inherit}
+    *{border-radius:0 !important}
+    img{filter:contrast(1.08) saturate(1.05)}
+
+    /* Navbar */
+    nav{background:var(--bg);border-bottom:3px solid var(--text);box-shadow:none;height:64px;line-height:64px}
+    nav .brand-logo{color:var(--text);font-size:1.4rem;display:flex;align-items:center;gap:.6rem;left:1rem}
+    .logo-icon{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;background:var(--primary);color:#0a0a0a;border:3px solid var(--text);line-height:1}
+    nav ul a{color:var(--text);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+    nav ul a:hover,nav ul li.active a{background:var(--accent);color:#0a0a0a}
+    .sidenav{background:var(--surface)}
+    .sidenav li>a{color:var(--text);font-weight:700;text-transform:uppercase}
+
+    /* Botones */
+    .btn,.btn-large{background:var(--primary);color:#0a0a0a;border:3px solid var(--text);box-shadow:6px 6px 0 var(--text);letter-spacing:.03em;transition:transform .15s linear}
+    .btn:hover,.btn:focus{background:var(--primary);transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--text)}
+    .btn.btn-cyan{background:var(--bg);color:var(--text);box-shadow:6px 6px 0 var(--secondary)}
+    .btn.btn-cyan:hover{background:var(--bg);box-shadow:6px 6px 0 var(--secondary)}
+    .btn.btn-ghost{background:transparent;color:var(--text);border:3px dashed var(--muted);box-shadow:none}
+    .btn.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:none}
+
+    /* Buscador */
+    .section-tag{display:inline-block;margin-bottom:.6rem;font-size:.8rem;font-weight:700;letter-spacing:.14rem;text-transform:uppercase;color:var(--secondary)}
+    .input-field input[type=text]{color:var(--text);border:3px solid var(--primary) !important;background:var(--surface);padding:0 1rem 0 3rem !important;height:3.4rem;margin:0;box-sizing:border-box;box-shadow:none !important;font-family:inherit}
+    .input-field input[type=text]:focus{border-color:var(--accent) !important;box-shadow:6px 6px 0 var(--accent) !important}
+    .input-field .search-icon{position:absolute;left:.9rem;top:0;line-height:3.4rem;font-size:1.2rem;z-index:2}
+
+    /* Panel de filtros */
+    .panel{background:var(--surface);border:3px solid var(--text);box-shadow:7px 7px 0 rgba(0,0,0,.85);padding:1.25rem}
+    .panel h2{font-size:1.5rem;margin:0 0 1rem}
+    .filter-group{margin-bottom:1.5rem}
+    .filter-group h3{font-size:1rem;color:var(--secondary);margin:0 0 .6rem}
+    [type="checkbox"]+span{color:var(--text);font-size:.95rem;display:block}
+    [type="checkbox"].filled-in:checked+span:not(.lever):after{background-color:var(--primary);border-color:var(--primary)}
+    [type="checkbox"].filled-in+span:not(.lever):after{border:2px solid var(--text)}
+    [type="checkbox"].filled-in:checked+span:not(.lever):before{border-right-color:#0a0a0a;border-bottom-color:#0a0a0a}
+    .range-field{margin:.5rem 0}
+    input[type=range]+.thumb{background:var(--primary)}
+    input[type=range]::-webkit-slider-thumb{background:var(--primary);border:2px solid var(--text)}
+    input[type=range]::-moz-range-thumb{background:var(--primary);border:2px solid var(--text)}
+    input[type=range]::-webkit-slider-runnable-track{background:var(--muted)}
+    .price-display{font-weight:700;color:var(--accent)}
+
+    /* Resultados */
+    .results-header{border-bottom:3px solid var(--text);padding-bottom:.75rem;margin-bottom:1.5rem}
+    .results-header h2{font-size:1.6rem;margin:0}
+    .results-count{color:var(--muted);font-weight:700}
+    .card.game-card{background:var(--surface);border:3px solid var(--text);box-shadow:7px 7px 0 rgba(0,0,0,.85);margin:0 0 1.5rem;transition:transform .15s linear}
+    .card.game-card:hover{transform:translate(-3px,-3px);border-color:var(--primary)}
+    .card.game-card .card-image{background:var(--surface-alt);border-bottom:3px solid var(--text)}
+    .card.game-card .card-image img{height:200px;object-fit:cover;width:100%}
+    .card.game-card .card-content{padding:1rem}
+    .card.game-card .card-title{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:1.15rem;color:var(--text)}
+    .badge-game{position:absolute;top:.75rem;left:.75rem;z-index:2;padding:.25rem .6rem;font-family:'Archivo Black',sans-serif;font-size:.7rem;text-transform:uppercase;color:#0a0a0a;border:2px solid var(--text)}
+    .badge-rpg{background:var(--secondary)} .badge-action{background:var(--accent)}
+    .badge-terror{background:var(--primary)} .badge-aventura{background:var(--success)}
+    .rating{color:var(--accent);margin:.25rem 0 1rem}
+    .rating span{color:var(--text);font-weight:700}
+    .price{font-family:'Archivo Black',sans-serif;font-size:1.3rem;color:var(--success)}
+    .empty-state{display:none;border:3px dashed var(--muted);padding:2rem;text-align:center;color:var(--muted)}
+    .container.wide{width:92%;max-width:1200px}
+  </style>
 </head>
 <body>
 
-  <!-- NAVBAR UNIFICADO DE GAMEHUB -->
-  <header class="navbar">
-    <div class="logo-container">
-      <span class="logo-icon">G</span>
-      <span class="logo-text">GAMEHUB</span>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-wrapper">
+      <a href="../index.html" class="brand-logo"><span class="logo-icon">G</span><span class="hide-on-small-only">GAMEHUB</span></a>
+      <a href="#" data-target="mobile-nav" class="sidenav-trigger right"><span style="font-size:1.6rem;color:var(--text)">☰</span></a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li class="active"><a href="busqueda.html">Buscar</a></li>
+        <li><a href="favoritos.html">Favoritos</a></li>
+        <li><a href="carrito.html">Carrito</a></li>
+      </ul>
     </div>
-    <nav class="nav-links">
-      <a href="../index.html">Inicio</a>
-      <a href="catalogo.html">Catálogo</a>
-      <a href="busqueda.html" class="active">Buscar</a>
-      <a href="favoritos.html">Favoritos</a>
-    </nav>
-    <div class="user-actions">
-      <a href="favoritos.html" class="btn-profile">Favoritos</a>
-      <a href="carrito.html" class="btn-cart">Carrito</a>
-    </div>
-  </header>
+  </nav>
 
-  <!-- SECCIÓN PRINCIPAL DE BÚSQUEDA Y FILTROS -->
-  <main class="main-container">
+  <ul class="sidenav" id="mobile-nav">
+    <li><a href="../index.html">Inicio</a></li>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="busqueda.html">Buscar</a></li>
+    <li><a href="favoritos.html">Favoritos</a></li>
+    <li><a href="carrito.html">Carrito</a></li>
+  </ul>
 
-    <section class="search-bar-container">
-      <div class="search-input-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" placeholder="Buscar videojuegos por título..." class="search-input">
+  <!-- PRINCIPAL -->
+  <main class="container wide" style="padding:2rem 0 3rem">
+
+    <span class="section-tag">// Explora el catálogo</span>
+    <div class="row" style="margin-bottom:1.5rem">
+      <div class="col s12">
+        <div class="input-field" style="margin:0;position:relative">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Buscar videojuegos por título..." autocomplete="off">
+        </div>
       </div>
-    </section>
+    </div>
 
-    <div class="content-layout">
+    <div class="row">
 
       <!-- FILTROS -->
-      <aside class="filters-sidebar">
-        <h2>Filtros</h2>
+      <aside class="col s12 m4 l3">
+        <div class="panel">
+          <h2>Filtros</h2>
 
-        <div class="filter-group">
-          <h3>Género</h3>
-          <label class="custom-checkbox"><input type="checkbox"> Acción</label>
-          <label class="custom-checkbox"><input type="checkbox"> RPG</label>
-          <label class="custom-checkbox"><input type="checkbox"> Terror</label>
-          <label class="custom-checkbox"><input type="checkbox"> Aventura</label>
+          <div class="filter-group">
+            <h3>Género</h3>
+            <p><label><input type="checkbox" class="filled-in filter-genre" value="Acción"><span>Acción</span></label></p>
+            <p><label><input type="checkbox" class="filled-in filter-genre" value="RPG"><span>RPG</span></label></p>
+            <p><label><input type="checkbox" class="filled-in filter-genre" value="Terror"><span>Terror</span></label></p>
+            <p><label><input type="checkbox" class="filled-in filter-genre" value="Aventura"><span>Aventura</span></label></p>
+          </div>
+
+          <div class="filter-group">
+            <h3>Plataforma</h3>
+            <p><label><input type="checkbox" class="filled-in filter-platform" value="PC"><span>PC</span></label></p>
+            <p><label><input type="checkbox" class="filled-in filter-platform" value="PS5"><span>PS5</span></label></p>
+            <p><label><input type="checkbox" class="filled-in filter-platform" value="Xbox Series X"><span>Xbox Series X</span></label></p>
+          </div>
+
+          <div class="filter-group">
+            <h3>Precio máximo</h3>
+            <p class="range-field"><input type="range" id="priceRange" min="0" max="100" value="60"></p>
+            <div class="price-display">Hasta $<span id="priceVal">60.00</span></div>
+          </div>
+
+          <button class="btn btn-large waves-effect" id="applyFilters" style="width:100%;margin-bottom:1rem">Aplicar filtros</button>
+          <button class="btn btn-ghost waves-effect" id="clearFilters" style="width:100%">Limpiar</button>
         </div>
-
-        <div class="filter-group">
-          <h3>Plataforma</h3>
-          <label class="custom-checkbox"><input type="checkbox"> PC</label>
-          <label class="custom-checkbox"><input type="checkbox"> PS5</label>
-          <label class="custom-checkbox"><input type="checkbox"> Xbox Series X</label>
-        </div>
-
-        <div class="filter-group">
-          <h3>Precio Máximo</h3>
-          <input type="range" min="0" max="100" value="60" class="price-slider" id="priceRange">
-          <div class="price-display">Hasta $<span id="priceVal">60.00</span></div>
-        </div>
-
-        <button class="btn-apply-filters">Aplicar Filtros</button>
       </aside>
 
       <!-- RESULTADOS -->
-      <section class="results-container">
-        <div class="results-header">
+      <section class="col s12 m8 l9">
+        <div class="results-header valign-wrapper" style="justify-content:space-between;flex-wrap:wrap">
           <h2>Resultados de búsqueda</h2>
-          <span class="results-count">Mostrando 3 videojuegos</span>
+          <span class="results-count" id="resultsCount">Mostrando 3 videojuegos</span>
         </div>
 
-        <div class="games-grid">
-          <!-- Card 1 -->
-          <article class="game-card">
-            <div class="card-image-box">
-              <span class="badge badge-rpg">RPG</span>
-              <img src="../img/games/cyberpunk-2077.jpg" alt="Cyberpunk 2077">
-            </div>
-            <div class="card-details">
-              <h3>Cyberpunk 2077</h3>
-              <p class="rating">★★★★☆ <span>4.5</span></p>
-              <div class="card-footer">
-                <span class="price">$59.99</span>
-                <a href="/proyectogrupo3/PROYECTO CSS/pages/detalles/detalle-cyberpunk.html" class="btn-card-action">Ver detalle</a>
-              </div>
-            </div>
-          </article>
+        <div class="row" id="gamesGrid">
 
-          <!-- Card 2 -->
-          <article class="game-card">
-            <div class="card-image-box">
-              <span class="badge badge-action">Acción</span>
-              <img src="../img/games/fortnite.jpg" alt="Fortnite">
-            </div>
-            <div class="card-details">
-              <h3>Fortnite</h3>
-              <p class="rating">★★★★★ <span>4.8</span></p>
-              <div class="card-footer">
-                <span class="price">Gratis</span>
-                <a href="detalles/detalle-fortnite.html" class="btn-card-action">Ver detalle</a>
+          <div class="col s12 l6 xl4 game-item" data-title="Cyberpunk 2077" data-genre="RPG" data-platforms="PC,PS5,Xbox Series X" data-price="59.99">
+            <div class="card game-card">
+              <div class="card-image">
+                <span class="badge-game badge-rpg">RPG</span>
+                <img src="../img/games/cyberpunk-2077.jpg" alt="Cyberpunk 2077">
+              </div>
+              <div class="card-content">
+                <span class="card-title">Cyberpunk 2077</span>
+                <p class="rating">★★★★☆ <span>4.5</span></p>
+                <div class="valign-wrapper" style="justify-content:space-between">
+                  <span class="price">$59.99</span>
+                  <a href="detalles/detalle-cyberpunk.html" class="btn btn-cyan btn-small waves-effect">Ver detalle</a>
+                </div>
               </div>
             </div>
-          </article>
+          </div>
 
-          <!-- Card 3 -->
-          <article class="game-card">
-            <div class="card-image-box">
-              <span class="badge badge-action">Acción</span>
-              <img src="../img/games/apex-legends.jpg" alt="Apex Legends">
-            </div>
-            <div class="card-details">
-              <h3>Apex Legends</h3>
-              <p class="rating">★★★★☆ <span>4.6</span></p>
-              <div class="card-footer">
-                <span class="price">Gratis</span>
-                <a href="detalles/detalle-apex.html" class="btn-card-action">Ver detalle</a>
+          <div class="col s12 l6 xl4 game-item" data-title="Fortnite" data-genre="Acción" data-platforms="PC,PS5,Xbox Series X" data-price="0">
+            <div class="card game-card">
+              <div class="card-image">
+                <span class="badge-game badge-action">Acción</span>
+                <img src="../img/games/fortnite.jpg" alt="Fortnite">
+              </div>
+              <div class="card-content">
+                <span class="card-title">Fortnite</span>
+                <p class="rating">★★★★★ <span>4.8</span></p>
+                <div class="valign-wrapper" style="justify-content:space-between">
+                  <span class="price">Gratis</span>
+                  <a href="detalles/detalle-fortnite.html" class="btn btn-cyan btn-small waves-effect">Ver detalle</a>
+                </div>
               </div>
             </div>
-          </article>
+          </div>
+
+          <div class="col s12 l6 xl4 game-item" data-title="Apex Legends" data-genre="Acción" data-platforms="PC,PS5,Xbox Series X" data-price="0">
+            <div class="card game-card">
+              <div class="card-image">
+                <span class="badge-game badge-action">Acción</span>
+                <img src="../img/games/apex-legends.jpg" alt="Apex Legends">
+              </div>
+              <div class="card-content">
+                <span class="card-title">Apex Legends</span>
+                <p class="rating">★★★★☆ <span>4.6</span></p>
+                <div class="valign-wrapper" style="justify-content:space-between">
+                  <span class="price">Gratis</span>
+                  <a href="detalles/detalle-apex.html" class="btn btn-cyan btn-small waves-effect">Ver detalle</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <h3 style="font-size:1.2rem">Sin resultados</h3>
+          <p>Prueba con otro título o ajusta los filtros.</p>
         </div>
       </section>
 
     </div>
   </main>
 
-  <!-- INTERACTIVIDAD DEL SLIDER DE PRECIO -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
   <script>
-    const priceRange = document.getElementById('priceRange');
-    const priceVal = document.getElementById('priceVal');
+    document.addEventListener('DOMContentLoaded', () => {
+      M.Sidenav.init(document.querySelectorAll('.sidenav'));
 
-    if (priceRange && priceVal) {
-      priceRange.addEventListener('input', (e) => {
+      const searchInput = document.getElementById('searchInput');
+      const priceRange  = document.getElementById('priceRange');
+      const priceVal    = document.getElementById('priceVal');
+      const items       = document.querySelectorAll('.game-item');
+      const count       = document.getElementById('resultsCount');
+      const emptyState  = document.getElementById('emptyState');
+
+      const checked = sel => [...document.querySelectorAll(sel + ':checked')].map(c => c.value);
+
+      function applyFilters() {
+        const q         = searchInput.value.trim().toLowerCase();
+        const genres    = checked('.filter-genre');
+        const platforms = checked('.filter-platform');
+        const maxPrice  = parseFloat(priceRange.value);
+        let visible = 0;
+
+        items.forEach(el => {
+          const okTitle    = el.dataset.title.toLowerCase().includes(q);
+          const okGenre    = !genres.length || genres.includes(el.dataset.genre);
+          const okPlatform = !platforms.length || platforms.some(p => el.dataset.platforms.split(',').includes(p));
+          const okPrice    = parseFloat(el.dataset.price) <= maxPrice;
+          const show = okTitle && okGenre && okPlatform && okPrice;
+          el.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        count.textContent = `Mostrando ${visible} videojuego${visible === 1 ? '' : 's'}`;
+        emptyState.style.display = visible ? 'none' : 'block';
+      }
+
+      priceRange.addEventListener('input', e => {
         priceVal.textContent = parseFloat(e.target.value).toFixed(2);
       });
-    }
+      searchInput.addEventListener('input', applyFilters);
+      document.getElementById('applyFilters').addEventListener('click', applyFilters);
+      document.getElementById('clearFilters').addEventListener('click', () => {
+        document.querySelectorAll('.filter-genre, .filter-platform').forEach(c => c.checked = false);
+        priceRange.value = 60; priceVal.textContent = '60.00';
+        searchInput.value = '';
+        applyFilters();
+      });
+    });
   </script>
 
 </body>
