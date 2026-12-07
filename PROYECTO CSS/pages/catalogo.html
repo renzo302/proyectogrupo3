@@ -7,7 +7,7 @@
   <meta name="description" content="Explora el catálogo completo de videojuegos en GAMEHUB." />
   <title>GAMEHUB | Catálogo</title>
 
-  <!-- Metadatos Avanzados y SEO (Aumenta líneas y calidad) -->
+  <!-- Metadatos Avanzados y SEO -->
   <meta name="author" content="Grupo 3 - UTP">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="GAMEHUB | Nuestro Catálogo">
@@ -17,7 +17,17 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="GAMEHUB | Catálogo">
 
-  <!-- Enlazamos la base -->
+  <!-- Framework Unidad 4: Tailwind CSS (CDN + preflight: false para no pisar global.css) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: {
+        preflight: false,
+      }
+    }
+  </script>
+
+  <!-- Enlazamos la base del proyecto -->
   <link rel="stylesheet" href="../css/global.css" />
   <link rel="stylesheet" href="../css/home.css" />
   <link rel="stylesheet" href="../css/catalogo.css" />
@@ -75,11 +85,32 @@
         <button class="catalogo-btn-filtro" data-filter="deportes">Deportes</button>
       </nav>
 
+      <!-- COMPONENTE TAILWIND 1: Barra de estado y ordenamiento (Flexbox utilitario) -->
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-[#121212] border-[3px] border-solid border-[#f5f5f0] p-4 mb-8 shadow-[6px_6px_0_#00e5ff]">
+        <div class="flex items-center gap-3">
+          <span class="inline-block w-3 h-3 bg-[#ccff00]"></span>
+          <p id="contador-catalogo" class="text-sm font-bold uppercase tracking-wider text-[#f5f5f0]">
+            Mostrando 8 de 8 títulos
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="ordenar-catalogo" class="text-xs font-bold uppercase tracking-widest text-[#9a9a92]">
+            Ordenar por:
+          </label>
+          <select id="ordenar-catalogo" class="bg-[#0a0a0a] text-[#f5f5f0] border-2 border-solid border-[#f5f5f0] px-3 py-2 text-xs font-bold uppercase cursor-pointer focus:outline-none focus:border-[#f5e400]">
+            <option value="destacados">Destacados</option>
+            <option value="menor-precio">Menor precio</option>
+            <option value="mayor-precio">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+
       <!-- Grid de Productos -->
       <section class="catalogo-grid" aria-label="Lista de videojuegos">
 
         <!-- Tarjeta RPG -->
-        <article class="catalogo-card" data-category="rpg">
+        <article class="catalogo-card" data-category="rpg" data-price="39.00" data-desc="Caza monstruos en un mundo abierto masivo lleno de decisiones morales y contratos épicos.">
           <div class="catalogo-card__image">
             <span class="home-badge">RPG</span>
             <img src="../img/games/witcher-3.jpg" alt="Portada de The Witcher 3" loading="lazy" />
@@ -88,6 +119,9 @@
           <div class="catalogo-card__content">
             <h3>The Witcher 3</h3>
             <div class="catalogo-card__rating" aria-label="5 estrellas">★★★★★</div>
+            <button type="button" class="btn-vista-rapida mt-3 mb-3 w-full py-2 px-3 border-2 border-solid border-[#00e5ff] bg-transparent text-[#00e5ff] text-xs font-bold uppercase tracking-wider hover:bg-[#00e5ff] hover:text-[#0a0a0a] transition-colors">
+              Vista rápida
+            </button>
             <div class="catalogo-card__bottom">
               <strong>$39.00</strong>
               <a href="detalles/detalle-witcher.html" class="home-btn home-btn--primary home-btn--small">Ver más</a>
@@ -96,7 +130,7 @@
         </article>
 
         <!-- Tarjeta Acción -->
-        <article class="catalogo-card" data-category="accion">
+        <article class="catalogo-card" data-category="accion" data-price="49.00" data-desc="Explora Night City como un mercenario cibernético en una historia futurista de acción intensa.">
           <div class="catalogo-card__image">
             <span class="home-badge">Acción</span>
             <img src="../img/games/cyberpunk-2077.jpg" alt="Portada de Cyberpunk 2077" loading="lazy" />
@@ -105,6 +139,9 @@
           <div class="catalogo-card__content">
             <h3>Cyberpunk 2077</h3>
             <div class="catalogo-card__rating" aria-label="4.9 estrellas">★★★★☆</div>
+            <button type="button" class="btn-vista-rapida mt-3 mb-3 w-full py-2 px-3 border-2 border-solid border-[#00e5ff] bg-transparent text-[#00e5ff] text-xs font-bold uppercase tracking-wider hover:bg-[#00e5ff] hover:text-[#0a0a0a] transition-colors">
+              Vista rápida
+            </button>
             <div class="catalogo-card__bottom">
               <strong>$49.00</strong>
               <a href="detalles/detalle-cyberpunk.html" class="home-btn home-btn--primary home-btn--small">Ver más</a>
@@ -113,7 +150,7 @@
         </article>
 
         <!-- Tarjeta Deportes -->
-        <article class="catalogo-card" data-category="deportes">
+        <article class="catalogo-card" data-category="deportes" data-price="29.00" data-desc="Compite con más de 19,000 jugadores licenciados y físicas hiperrealistas en cada partido.">
           <div class="catalogo-card__image">
             <span class="home-badge">Deportes</span>
             <img src="../img/games/fifa-24.jpg" alt="Portada de EA Sports FC 24" loading="lazy" />
@@ -122,6 +159,9 @@
           <div class="catalogo-card__content">
             <h3>EA Sports FC 24</h3>
             <div class="catalogo-card__rating" aria-label="4.5 estrellas">★★★★☆</div>
+            <button type="button" class="btn-vista-rapida mt-3 mb-3 w-full py-2 px-3 border-2 border-solid border-[#00e5ff] bg-transparent text-[#00e5ff] text-xs font-bold uppercase tracking-wider hover:bg-[#00e5ff] hover:text-[#0a0a0a] transition-colors">
+              Vista rápida
+            </button>
             <div class="catalogo-card__bottom">
               <strong>$29.00</strong>
               <a href="detalles/detalle-fifa.html" class="home-btn home-btn--primary home-btn--small">Ver más</a>
@@ -130,7 +170,7 @@
         </article>
 
         <!-- Tarjeta Terror -->
-        <article class="catalogo-card" data-category="terror">
+        <article class="catalogo-card" data-category="terror" data-price="39.99" data-desc="Sobrevive al horror biológico en una misión de rescate con gráficos renovados y combate táctico.">
           <div class="catalogo-card__image">
             <span class="home-badge">Terror</span>
             <img src="../img/games/residenth.jpg" alt="Portada de Resident Evil 4" loading="lazy" />
@@ -139,6 +179,9 @@
           <div class="catalogo-card__content">
             <h3>Resident Evil 4</h3>
             <div class="catalogo-card__rating" aria-label="5 estrellas">★★★★★</div>
+            <button type="button" class="btn-vista-rapida mt-3 mb-3 w-full py-2 px-3 border-2 border-solid border-[#00e5ff] bg-transparent text-[#00e5ff] text-xs font-bold uppercase tracking-wider hover:bg-[#00e5ff] hover:text-[#0a0a0a] transition-colors">
+              Vista rápida
+            </button>
             <div class="catalogo-card__bottom">
               <strong>$39.99</strong>
               <a href="detalles/detalle-resident.html" class="home-btn home-btn--primary home-btn--small">Ver más</a>
@@ -147,7 +190,7 @@
         </article>
 
         <!-- Tarjeta Acción Extra -->
-        <article class="catalogo-card" data-category="accion">
+        <article class="catalogo-card" data-category="accion" data-price="19.99" data-desc="Vive tres historias cruzadas en Los Santos con atracos, mundo abierto y modo online.">
           <div class="catalogo-card__image">
             <span class="home-badge">Acción</span>
             <img src="../img/games/gta-v.jpg" alt="Portada de GTA V" loading="lazy" />
@@ -156,6 +199,9 @@
           <div class="catalogo-card__content">
             <h3>Grand Theft Auto V</h3>
             <div class="catalogo-card__rating" aria-label="5 estrellas">★★★★★</div>
+            <button type="button" class="btn-vista-rapida mt-3 mb-3 w-full py-2 px-3 border-2 border-solid border-[#00e5ff] bg-transparent text-[#00e5ff] text-xs font-bold uppercase tracking-wider hover:bg-[#00e5ff] hover:text-[#0a0a0a] transition-colors">
+              Vista rápida
+            </button>
             <div class="catalogo-card__bottom">
               <strong>$19.99</strong>
               <a href="detalles/detalle-gta.html" class="home-btn home-btn--primary home-btn--small">Ver más</a>
@@ -164,7 +210,7 @@
         </article>
 
         <!-- Tarjeta Terror Extra -->
-        <article class="catalogo-card" data-category="terror">
+        <article class="catalogo-card" data-category="terror" data-price="9.99" data-desc="Ábrete paso en cooperativo contra hordas de infectados en campañas llenas de adrenalina.">
           <div class="catalogo-card__image">
             <span class="home-badge">Terror</span>
             <img src="../img/games/left4dead2.jpg" alt="Portada de Left 4 Dead 2" loading="lazy" />
@@ -173,6 +219,9 @@
           <div class="catalogo-card__content">
             <h3>Left 4 Dead 2</h3>
             <div class="catalogo-card__rating" aria-label="4.8 estrellas">★★★★☆</div>
+            <button type="button" class="btn-vista-rapida mt-3 mb-3 w-full py-2 px-3 border-2 border-solid border-[#00e5ff] bg-transparent text-[#00e5ff] text-xs font-bold uppercase tracking-wider hover:bg-[#00e5ff] hover:text-[#0a0a0a] transition-colors">
+              Vista rápida
+            </button>
             <div class="catalogo-card__bottom">
               <strong>$9.99</strong>
               <a href="detalles/detalle-l4d.html" class="home-btn home-btn--primary home-btn--small">Ver más</a>
@@ -181,7 +230,7 @@
         </article>
 
         <!-- Tarjeta Acción Extra -->
-        <article class="catalogo-card" data-category="accion">
+        <article class="catalogo-card" data-category="accion" data-price="0" data-desc="Battle Royale frenético de 50 jugadores en partidas rápidas de 10 minutos con gráficos HD.">
           <div class="catalogo-card__image">
             <span class="home-badge">Acción</span>
             <img src="../img/games/free_fire.jpg" alt="Portada de Free Fire" loading="lazy" />
@@ -190,6 +239,9 @@
           <div class="catalogo-card__content">
             <h3>Free Fire MAX</h3>
             <div class="catalogo-card__rating" aria-label="4.5 estrellas">★★★★☆</div>
+            <button type="button" class="btn-vista-rapida mt-3 mb-3 w-full py-2 px-3 border-2 border-solid border-[#00e5ff] bg-transparent text-[#00e5ff] text-xs font-bold uppercase tracking-wider hover:bg-[#00e5ff] hover:text-[#0a0a0a] transition-colors">
+              Vista rápida
+            </button>
             <div class="catalogo-card__bottom">
               <strong>Gratis</strong>
               <a href="detalles/detalle-freefire.html" class="home-btn home-btn--primary home-btn--small">Ver más</a>
@@ -198,7 +250,7 @@
         </article>
 
         <!-- Tarjeta RPG Extra -->
-        <article class="catalogo-card" data-category="rpg">
+        <article class="catalogo-card" data-category="rpg" data-price="29.99" data-desc="Construye, explora y sobrevive en mundos infinitos generados por bloques sin límites.">
           <div class="catalogo-card__image">
             <span class="home-badge">RPG</span>
             <img src="../img/games/minecraft.jpg" alt="Portada de Minecraft" loading="lazy" />
@@ -207,6 +259,9 @@
           <div class="catalogo-card__content">
             <h3>Minecraft</h3>
             <div class="catalogo-card__rating" aria-label="5 estrellas">★★★★★</div>
+            <button type="button" class="btn-vista-rapida mt-3 mb-3 w-full py-2 px-3 border-2 border-solid border-[#00e5ff] bg-transparent text-[#00e5ff] text-xs font-bold uppercase tracking-wider hover:bg-[#00e5ff] hover:text-[#0a0a0a] transition-colors">
+              Vista rápida
+            </button>
             <div class="catalogo-card__bottom">
               <strong>$29.99</strong>
               <a href="detalles/detalle-minecraft.html" class="home-btn home-btn--primary home-btn--small">Ver más</a>
@@ -216,7 +271,7 @@
 
       </section>
 
-      <!-- Paginación del Catálogo (NUEVO) -->
+      <!-- Paginación del Catálogo -->
       <nav class="catalogo-pagination" aria-label="Paginación de juegos">
         <button class="pagination-btn" disabled>&laquo; Ant</button>
         <button class="pagination-btn is-active">1</button>
@@ -227,7 +282,7 @@
         <button class="pagination-btn">Sig &raquo;</button>
       </nav>
 
-      <!-- Newsletter / Suscripción (NUEVO) -->
+      <!-- Newsletter / Suscripción -->
       <section class="catalogo-newsletter">
         <h2>¿No encuentras lo que buscas?</h2>
         <p>Suscríbete a nuestro boletín para recibir avisos de nuevos ingresos y descuentos.</p>
@@ -239,6 +294,38 @@
 
     </div>
   </main>
+
+  <!-- COMPONENTE TAILWIND 2: Modal de Vista Rápida (Grid responsivo de 1 a 2 columnas) -->
+  <div id="modal-vista-rapida" class="hidden fixed inset-0 z-50 bg-black/85 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="relative w-full max-w-2xl bg-[#121212] border-[3px] border-solid border-[#f5f5f0] shadow-[10px_10px_0_#ff2d78] p-6">
+        <button id="cerrar-modal" type="button" aria-label="Cerrar vista rápida" class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center bg-[#0a0a0a] text-[#f5f5f0] border-2 border-solid border-[#f5f5f0] font-bold hover:bg-[#ff2d78] hover:text-[#0a0a0a] transition-colors">
+          ✕
+        </button>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div class="border-[3px] border-solid border-[#f5f5f0] overflow-hidden">
+            <img id="modal-imagen" src="" alt="" class="w-full h-56 object-cover">
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <span id="modal-categoria" class="self-start px-3 py-1 bg-[#ccff00] text-[#0a0a0a] border-2 border-solid border-[#f5f5f0] text-xs font-bold uppercase">
+              Género
+            </span>
+            <h2 id="modal-titulo" class="text-2xl text-[#f5f5f0]">Título del juego</h2>
+            <div id="modal-rating" class="text-[#f5e400] text-sm">★★★★★</div>
+            <p id="modal-descripcion" class="text-sm text-[#9a9a92] leading-relaxed">
+              Descripción breve del título seleccionado.
+            </p>
+            <div class="flex items-center justify-between gap-4 pt-4 mt-2 border-t border-solid border-[#9a9a92]">
+              <strong id="modal-precio" class="text-2xl text-[#f5f5f0]">$0.00</strong>
+              <a id="modal-enlace" href="#" class="home-btn home-btn--primary home-btn--small">Ir a ficha completa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="home-footer">
@@ -302,8 +389,77 @@
     </div>
   </footer>
 
-  <!-- Conexión con el archivo JavaScript -->
+  <!-- Conexión con los archivos JavaScript del proyecto -->
   <script src="../js/catalogo.js"></script>
   <script src="../js/busqueda.js"></script>
+
+  <!-- Lógica para los nuevos componentes Tailwind (Ordenamiento, Contador y Modal) -->
+  <script>
+    (function () {
+      const grid = document.querySelector('.catalogo-grid');
+      const cards = Array.from(document.querySelectorAll('.catalogo-card'));
+      const contador = document.getElementById('contador-catalogo');
+      const selectOrden = document.getElementById('ordenar-catalogo');
+
+      cards.forEach((card, index) => {
+        card.dataset.order = index;
+      });
+
+      function actualizarContador() {
+        const visibles = cards.filter(card => window.getComputedStyle(card).display !== 'none').length;
+        contador.textContent = `Mostrando ${visibles} de ${cards.length} títulos`;
+      }
+
+      document.querySelectorAll('.catalogo-btn-filtro').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(actualizarContador, 20));
+      });
+
+      const observer = new MutationObserver(actualizarContador);
+      cards.forEach(card => observer.observe(card, { attributes: true, attributeFilter: ['style', 'class'] }));
+
+      selectOrden.addEventListener('change', (e) => {
+        const criterio = e.target.value;
+        const ordenadas = [...cards].sort((a, b) => {
+          const precioA = parseFloat(a.dataset.price || '0');
+          const precioB = parseFloat(b.dataset.price || '0');
+          if (criterio === 'menor-precio') return precioA - precioB;
+          if (criterio === 'mayor-precio') return precioB - precioA;
+          return Number(a.dataset.order) - Number(b.dataset.order);
+        });
+        ordenadas.forEach(card => grid.appendChild(card));
+      });
+
+      const modal = document.getElementById('modal-vista-rapida');
+      const btnCerrar = document.getElementById('cerrar-modal');
+
+      document.querySelectorAll('.btn-vista-rapida').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.catalogo-card');
+          const img = card.querySelector('img');
+          document.getElementById('modal-imagen').src = img.src;
+          document.getElementById('modal-imagen').alt = img.alt;
+          document.getElementById('modal-categoria').textContent = card.querySelector('.home-badge').textContent;
+          document.getElementById('modal-titulo').textContent = card.querySelector('h3').textContent;
+          document.getElementById('modal-rating').textContent = card.querySelector('.catalogo-card__rating').textContent;
+          document.getElementById('modal-descripcion').textContent = card.dataset.desc;
+          document.getElementById('modal-precio').textContent = card.querySelector('.catalogo-card__bottom strong').textContent;
+          document.getElementById('modal-enlace').href = card.querySelector('.catalogo-card__bottom a').getAttribute('href');
+          modal.classList.remove('hidden');
+        });
+      });
+
+      function cerrarModal() {
+        modal.classList.add('hidden');
+      }
+
+      btnCerrar.addEventListener('click', cerrarModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target === modal.firstElementChild) cerrarModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) cerrarModal();
+      });
+    })();
+  </script>
 </body>
 </html>
